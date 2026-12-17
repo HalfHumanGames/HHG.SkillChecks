@@ -21,5 +21,12 @@
   },
   "dependencies": {
     "com.halfhumangames.common": "1.0.1"
-  }
+  },
+  "samples": [
+    {
+      "displayName": "Samples",
+      "description": "Sample skill check scene, styles and dice sprite.",
+      "path": "Samples~/Samples"
+    }
+  ]
 }

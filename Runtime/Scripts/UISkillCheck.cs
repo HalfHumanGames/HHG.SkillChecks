@@ -1,4 +1,3 @@
-using DG.Tweening;
 using HHG.Common.Runtime;
 using System.Collections;
 using TMPro;
@@ -9,6 +8,7 @@ namespace HHG.SkillCheckSystem.Runtime
 {
     public class UISkillCheck : MonoBehaviour
     {
+        private const string space = " ";
         private const float rollAnimationDuration = 3f;
         private const float rollLabelUpdateFrequency = .2f;
         private const float skillBonusAnimationDuration = 1f;
@@ -26,10 +26,6 @@ namespace HHG.SkillCheckSystem.Runtime
         [SerializeField] private PlayableController failurePlayable;
         [SerializeField] private DiceSprites diceSprites;
 
-        [Header("Test")]
-        [SerializeField] private SkillCheck skillCheckTest;
-        [SerializeField] private int skillCheckTestBonus;
-
         private RectTransform rectTransform;
 
         private void Awake()
@@ -37,18 +33,11 @@ namespace HHG.SkillCheckSystem.Runtime
             rectTransform = GetComponent<RectTransform>();
         }
 
-        // TODO: Remove once added to Playables.static.cs
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
-        private static void Initialize()
-        {
-            Playable.Register<DOTweenAnimation>(t => t.RewindThenRecreateTweenAndPlay());
-        }
-
-        public void Refresh(ISkillCheck skillCheck, int skillBonus)
+        public void Refresh(SkillCheckAsset skillCheck, int skillBonus)
         {
             headerLabel.text = skillCheck.Header;
             descriptionLabel.text = skillCheck.Description;
-            difficultyLabel.text = skillCheck.Difficulty.ToString();
+            //difficultyLabel.text = skillCheck.DifficultyClass.ToString();
             diceSprite.sprite = diceSprites.GetDiceSprite(skillCheck.Dice);
             diceLabel.text = "?";
             skillBonusLabel.text = $"+{skillBonus}";
@@ -56,31 +45,19 @@ namespace HHG.SkillCheckSystem.Runtime
             rectTransform.RebuildLayout();
         }
 
-        [ContextMenu("Perform Refresh Test")]
-        public void PerformRefreshTest()
-        {
-            Refresh(skillCheckTest, skillCheckTestBonus);
-        }
-
-        [ContextMenu("Perform Skill Check Test")]
-        public void PerformSkillCheckTest()
-        {
-            PerformSkillCheck(skillCheckTest, skillCheckTestBonus);
-        }
-
-        public void PerformSkillCheck(ISkillCheck skillCheck, int skillBonus)
+        public void PerformSkillCheck(SkillCheckAsset skillCheck, int skillBonus)
         {
             bool success = skillCheck.PerformSkillCheck(skillBonus, out int roll, out int final);
             Refresh(skillCheck, skillBonus);
             OnSkillCheckPerformed(skillCheck, roll, final, success);
         }
 
-        protected virtual void OnSkillCheckPerformed(ISkillCheck skillCheck, int roll, int final, bool success)
+        protected virtual void OnSkillCheckPerformed(SkillCheckAsset skillCheck, int roll, int final, bool success)
         {
             StartCoroutine(AnimateSkillCheckAsync(skillCheck, roll, final, success));
         }
 
-        protected virtual IEnumerator AnimateSkillCheckAsync(ISkillCheck skillCheck, int roll, int final, bool success)
+        protected virtual IEnumerator AnimateSkillCheckAsync(SkillCheckAsset skillCheck, int roll, int final, bool success)
         {
             dicePlayable.Play();
 
@@ -98,7 +75,7 @@ namespace HHG.SkillCheckSystem.Runtime
             yield return new WaitForSeconds(skillBonusAnimationDuration);
 
             diceLabel.text = final.ToString();
-            skillBonusLabel.text = " "; // So takes up the same height
+            skillBonusLabel.text = space; // So takes up the same height
             resultLabel.text = success ? "Success" : "Failure";
 
             if (success)
