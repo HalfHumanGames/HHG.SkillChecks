@@ -25,7 +25,7 @@
   "samples": [
     {
       "displayName": "Samples",
-      "description": "Sample skill check scene, styles and dice sprite.",
+      "description": "Sample skill check scene and dice sprite.",
       "path": "Samples~/Samples"
     }
   ]

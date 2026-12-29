@@ -15,4 +15,4 @@ Install these first, the same way (Unity can't resolve git dependencies of git p
 No assembly definition yet.
 
 ## Samples
-One sample, **Samples**: a skill check scene, styles and a dice sprite.
+One sample, **Samples**: a skill check scene and a dice sprite.
